@@ -370,11 +370,19 @@ export function initProjects(TalkChat, Hashs) {
             return;
         }
         const images = [];
-        if (sub.heroImage) images.push({ src: encodeURI(sub.heroImage), label: `${sub.title} — Hero` });
-        if (sub.image) images.push({ src: encodeURI(sub.image), label: sub.title });
+        const seen = new Set();
+        const addImg = (src, label) => {
+            const encoded = encodeURI(src);
+            if (!seen.has(encoded)) {
+                seen.add(encoded);
+                images.push({ src: encoded, label });
+            }
+        };
+        if (sub.heroImage) addImg(sub.heroImage, `${sub.title} — Hero`);
+        if (sub.image) addImg(sub.image, sub.title);
         if (Array.isArray(sub.screens)) {
             sub.screens.forEach((s, idx) => {
-                images.push({ src: encodeURI(s), label: `${sub.title} — ${String(idx + 1).padStart(2, '0')}` });
+                addImg(s, `${sub.title} — ${String(idx + 1).padStart(2, '0')}`);
             });
         }
 

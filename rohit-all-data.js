@@ -253,6 +253,93 @@ export const rohitData = {
   projects: [
     {
       number: "01",
+      slug: "autoace-audio",
+      title: "AutoAce Audio",
+      category: "Audio AI • Full-Stack",
+      role: "ML & Full-Stack Engineer",
+      date: "Aug 2026",
+      githubUrl: "https://github.com/Anonymous-RD/AutoAce-Audio",
+      techStack: ["Python 3.11", "FastAPI", "Next.js 14", "WavLM", "Silero VAD", "Celery", "Docker"],
+      description:
+        "Production voice tone & background noise intelligence platform extracting 9 calibrated audio fields at $0.0001/min and 0.048x RTF.",
+      coverImage: "/images/gh/autoace/autoace-hero.jpg",
+      imagePosition: "top",
+      subProjects: [
+        {
+          id: "autoace-dashboard",
+          title: "WEB DASHBOARD & BENCHMARKS",
+          heroImage: "/images/gh/autoace/autoace-hero.jpg",
+          screens: [
+            "/images/gh/autoace/autoace-hero.jpg",
+            "/images/gh/autoace/dashboard-kpis.png",
+          ],
+        },
+        {
+          id: "autoace-acoustics",
+          title: "SPECTROGRAM & ACOUSTIC PIPELINE",
+          heroImage: "/images/gh/autoace/call_001_mel_spectrogram.png",
+          screens: [
+            "/images/gh/autoace/call_001_mel_spectrogram.png",
+            "/images/gh/autoace/call_001_waveform.png",
+            "/images/gh/autoace/call_001_energy_pitch.png",
+            "/images/gh/autoace/call_002_mel_spectrogram.png",
+            "/images/gh/autoace/call_003_mel_spectrogram.png",
+          ],
+        },
+      ],
+    },
+    {
+      number: "02",
+      slug: "share-music",
+      title: "Share Music",
+      category: "Tauri / Rust • LAN Audio",
+      role: "Systems & Desktop UI Engineer",
+      date: "2026",
+      githubUrl: "https://github.com/Anonymous-RD/share-music",
+      techStack: ["Tauri v2", "Rust", "React 19", "TypeScript", "Zustand", "Tailwind CSS", "WebSockets"],
+      description:
+        "Cross-platform Tauri v2 + Rust music player with Live Room LAN streaming: system-wide cpal capture, WebSocket sync, and zero-install browser playback.",
+      coverImage: "/images/gh/share-music/share-music-hero.jpg",
+      imagePosition: "top",
+      subProjects: [
+        {
+          id: "share-music-live-room",
+          title: "LIVE ROOM & AUDIO PLAYER",
+          heroImage: "/images/gh/share-music/share-music-hero.jpg",
+          screens: [
+            "/images/gh/share-music/share-music-hero.jpg",
+          ],
+        },
+      ],
+    },
+    {
+      number: "03",
+      slug: "sadhan-lms",
+      title: "Sa-Dhan LMS",
+      category: "React Native • EdTech",
+      role: "Full-Stack Mobile Engineer",
+      date: "Mar 2026",
+      githubUrl: "https://github.com/Anonymous-RD/Sadhan-lms",
+      techStack: ["React Native", "Expo", "Node.js", "Express 5", "MongoDB", "JWT", "RBAC"],
+      description:
+        "Multilingual mobile Learning Management System for inclusive impact finance with quizzes, progress tracking, wishlists, and verified certificates.",
+      coverImage: "/images/gh/sadhan-lms/sadhan-lms-hero.jpg",
+      imagePosition: "top",
+      subProjects: [
+        {
+          id: "sadhan-mobile-app",
+          title: "MOBILE LMS & CERTIFICATES",
+          heroImage: "/images/gh/sadhan-lms/sadhan-lms-hero.jpg",
+          screens: [
+            "/images/gh/sadhan-lms/sadhan-lms-hero.jpg",
+            "/images/gh/sadhan-lms/sadhan-logo.png",
+            "/images/gh/sadhan-lms/sadhan-logo-alt.png",
+          ],
+        },
+      ],
+    },
+    {
+      number: "04",
       slug: "app-design",
       title: "App Design",
       category: "UI/UX • Mobile",
@@ -318,7 +405,7 @@ export const rohitData = {
       ],
     },
     {
-      number: "02",
+      number: "05",
       slug: "website-design",
       title: "Website Design",
       category: "UI/UX • Web",
@@ -370,7 +457,7 @@ export const rohitData = {
       ],
     },
     {
-      number: "03",
+      number: "06",
       slug: "logofolio",
       title: "Logofolio",
       category: "Branding • Logo Identity",
@@ -389,7 +476,7 @@ export const rohitData = {
       ],
     },
     {
-      number: "04",
+      number: "07",
       slug: "social-media-post",
       title: "Social Media Post",
       category: "Graphic Design • Creative Direction",
@@ -407,7 +494,7 @@ export const rohitData = {
       ],
     },
     {
-      number: "05",
+      number: "08",
       slug: "design-style",
       title: "Design Style",
       category: "2D/3D • Visual Exploration",

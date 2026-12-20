@@ -74,40 +74,52 @@ export function createTalkChat() {
     };
 
     projects.forEach((proj) => {
-        // Collect up to 4 showcase images for the .Glidder glitch animation
+        // Collect showcase images for the .Glidder glitch animation
         const glidderImgs = [];
         if (proj.coverImage) glidderImgs.push(encodeURI(proj.coverImage));
+        if (proj.slug === 'autoace-audio') {
+            // Showcase dark dashboard hero + dark KPI strip in Glidder; all 7 plots remain in the gallery modal
+            glidderImgs.length = 0;
+            glidderImgs.push('/images/gh/autoace/autoace-hero.jpg', '/images/gh/autoace/dashboard-kpis.png');
+        }
         proj.subProjects.forEach((sp) => {
-            if (glidderImgs.length >= 4) return;
+            if (proj.slug === 'autoace-audio' || glidderImgs.length >= 4) return;
             const candidate = sp.heroImage || sp.image || (sp.screens && sp.screens[0]);
             if (candidate && !glidderImgs.includes(encodeURI(candidate))) {
                 glidderImgs.push(encodeURI(candidate));
             }
         });
-        // If fewer than 2 images, duplicate so Glidder still renders smoothly without breaking
-        while (glidderImgs.length < 4 && proj.subProjects.length > 0) {
-            let added = false;
+        // Fill remaining glidder slots from subProject screens (keep dark canvas clean for AutoAce & Sa-Dhan)
+        if (glidderImgs.length < 4 && proj.subProjects.length > 0 && proj.slug !== 'sadhan-lms' && proj.slug !== 'autoace-audio') {
             for (const sp of proj.subProjects) {
                 const pool = sp.screens || (sp.image ? [sp.image] : []);
                 for (const s of pool) {
                     const encoded = encodeURI(s);
                     if (!glidderImgs.includes(encoded)) {
                         glidderImgs.push(encoded);
-                        added = true;
                         if (glidderImgs.length >= 4) break;
                     }
                 }
                 if (glidderImgs.length >= 4) break;
             }
-            if (!added) break;
         }
 
         const totalScreens = proj.subProjects.reduce((sum, sp) => {
-            if (sp.screens) return sum + sp.screens.length + (sp.heroImage ? 1 : 0);
+            if (sp.screens) return sum + sp.screens.length + (sp.heroImage && !sp.screens.includes(sp.heroImage) ? 1 : 0);
             return sum + 1;
         }, 0);
 
         const subTitles = proj.subProjects.map((sp) => sp.title).join(' • ');
+        const stackNote = Array.isArray(proj.techStack) && proj.techStack.length
+            ? proj.techStack.join(', ')
+            : skills.tools.slice(0, 6).join(', ');
+
+        const links = [
+            [`#gallery-${proj.slug}`, `explore ${totalScreens} ${totalScreens === 1 ? 'visual' : 'visuals'}`, 'gallery', proj.slug],
+        ];
+        if (proj.githubUrl) {
+            links.push([proj.githubUrl, 'view on github', 'github']);
+        }
 
         practiceObj[proj.title] = {
             slug: proj.slug,
@@ -119,12 +131,10 @@ export function createTalkChat() {
             team: `${proj.subProjects.length} ${proj.subProjects.length === 1 ? 'showcase' : 'projects'}: ${subTitles}`,
             img: glidderImgs,
             capt: proj.description,
-            more: `Includes ${subTitles}. Crafted with ${skills.tools.slice(0, 6).join(', ')} — open the gallery to inspect all ${totalScreens} screens & boards.`,
-            date: `${totalScreens} visuals`,
+            more: `Built with ${stackNote}. ${proj.subProjects.length > 1 ? `Includes ${subTitles} — ` : ''}open the gallery to inspect ${totalScreens === 1 ? 'the showcase' : `all ${totalScreens} visuals`}.`,
+            date: proj.date || `${totalScreens} visuals`,
             subProjects: proj.subProjects,
-            links: [
-                [`#gallery-${proj.slug}`, `explore ${totalScreens} screens`, 'gallery', proj.slug],
-            ],
+            links,
         };
     });
 

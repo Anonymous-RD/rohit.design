@@ -87,18 +87,14 @@ $navSpeed: 250ms;
             width: 100%;
             padding: $safeArea 0 0 $safeArea;
             font-size: $fontS;
-            @include cf;
+            display: flex;
+            flex-wrap: wrap;
+            gap: $safeArea/2 $safeArea;
             margin-top: -$safeArea*2.5;
 
             &-option {
-                &:not(:last-of-type) {
-                    margin-bottom: $safeArea;
-                    margin-right: $safeArea;
-                }
-
-                &:first-of-type {
-                    margin-bottom: $safeArea;
-                }
+                margin-bottom: 0;
+                margin-right: 0;
             }
         }
 
@@ -214,20 +210,16 @@ $navSpeed: 250ms;
             }
 
             &-links {
-                display: inline-block;
+                display: flex;
+                flex-wrap: wrap;
+                gap: $safeArea/2 $safeArea;
                 margin: 0 0 $safeArea/2 0;
                 padding: 0;
 
-                > :last-child:not(:first-child) {
-                    margin-left: $safeArea;
-                }
-
                 &-option {
                     display: inline-block;
-
-                    &:not(:last-of-type) {
-                        margin-right: 0;
-                    }
+                    margin-bottom: 0 !important;
+                    margin-right: 0 !important;
                 }
             }
 
@@ -310,6 +302,10 @@ $glidderTime: 15;
 
 .Glidder img {
     animation: glidder #{$glidderTime}s infinite;
+
+    &:only-child {
+        animation: none;
+    }
 }
 
 @for $i from 1 through $glidderLength {
