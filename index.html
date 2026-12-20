@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:300,400,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ubuntu:400,700">
+
+    <title>Rohit Haldar - 2D / 3D Visual Designer | UI/UX &amp; Software Engineer</title>
+
+    <meta name="description" content="I want to introduce you to someone. He is a 2D/3D visual & UI/UX designer with a great passion for code & motion.">
+    <meta name="Designer" content="Rohit Haldar">
+    <meta name="language" content="en-US">
+    <meta name="subject" content="design, 2D/3D visuals, UI/UX, software engineering">
+
+    <link rel="icon" type="image/png" href="metatags/favicon16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="metatags/favicon32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="metatags/favicon64.png" sizes="64x64">
+    <link rel="icon" type="image/png" href="metatags/favicon180.png" sizes="180x180">
+
+    <meta property="og:title" content="Psst... Hey there">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zenrohit.me">
+    <meta property="og:image" content="metatags/card.png">
+
+    <script defer src="vendor/jquery/jquery-3.2.1.min.js"></script>
+    <script defer src="vendor/baffle/baffle.min.js"></script>
+    <script defer src="vendor/modernizr/modernizr-touch_event.js"></script>
+    <script defer src="vendor/typedjs-master/dist/typed.min.js"></script>
+</head>
+<body>
+    <header class="heyThere">
+        <h1 class="sr-only" id="a11y-h1">Rohit Haldar - 2D / 3D Visual Designer • UI/UX Designer • Software Engineer</h1>
+        <p class="heyThere-hey" aria-hidden="true"><span>H</span><span>e</span><span>y</span><br><span>t</span><span>h</span><span>e</span><span>r</span><span>e</span></p>
+
+        <div class="heyThere-intro">
+            <p id="heyThereIntroCopy">
+                <span class="sr-only">Hey There!</span>
+                I want to introduce you to someone.
+                <span class="nowrap">He is a</span> <strong>2D/3D visual &amp; UI/UX designer</strong> with a great passion for <strong class="nowrap">code &amp; motion</strong>.
+                <span class="heyThere-br" aria-hidden="true"></span>
+                <span class="noscript">Where would you like to start?</span>
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <div class="chat-container">
+            <nav class="Nav is-loading js-Nav">
+                <h2 class="sr-only">Chat Bot sections</h2>
+                <a href="#projects" class="Nav-item js-NavItem js-chatSection"
+                    data-section="practice" data-gaec="chatNavL"
+                    aria-expanded="false"
+                    aria-label="Projects">
+                    Projects
+                </a>
+
+                <a href="#journey" class="Nav-item js-NavItem js-chatSection"
+                    data-section="journey" data-gaec="chatNavL"
+                    aria-expanded="false"
+                    aria-label="Journey">
+                    Journey
+                </a>
+
+                <button name="button" class="Nav-item js-NavItem js-botTrigger"
+                    data-gaec="chatNavL" aria-label="About - Interactive CLI terminal explaining Rohit's craft and stack.">
+                    About
+                </button>
+            </nav>
+
+            <div class="navCV" aria-hidden="true">
+                <a href="#cv" class="navCV-link" data-gaec="navCV">Let's cut the bullshit. Who is he?</a>
+            </div>
+
+            <div class="chat" id="chat"><!-- js --></div>
+        </div>
+
+        <section class="cv" id="cv" aria-labelledby="about">
+            <h2 class="sr-only" id="about">About</h2>
+
+            <article class="cv-article cv-article--contact" aria-label="contact">
+                <div class="cv-article-in">
+                    <h3 class="sr-only">Contact</h3>
+
+                    <dl class="cv-dl js-onWebAfter js-cvShow" id="cvContactEmail">
+                        <!-- populated by rohitAdapter -->
+                    </dl>
+
+                    <div class="onWeb cv-dl" id="cvSocials">
+                        <div class="onWeb-site">
+                            <h4 class="sr-only">social networks</h4>
+                            <span class="cv-dt js-onWeb-site" aria-hidden="true">social networks</span>
+                        </div>
+                        <ul class="onWeb-href" id="cvSocialList">
+                            <!-- populated by rohitAdapter -->
+                        </ul>
+                        <div class="onWeb-desc">
+                            <p class="cv-dd js-onWeb-dd" id="cvSocialDefaultDd">open to 2D/3D &amp; UI/UX collabs</p>
+                        </div>
+                    </div>
+
+                    <div class="cv-ascii" aria-hidden="true" style="font-size: 8.5px; line-height: 1.25;">
+                        <!-- populated by rohitAdapter -->
+                    </div>
+                </div>
+            </article>
+
+            <article class="cv-article" aria-label="superpowers">
+                <div class="cv-article-in" id="cvSuperpowers">
+                    <div class="cv-article-header">
+                        <h3 class="cv-title js-cvShowTitle">Superpowers</h3>
+                    </div>
+                    <!-- populated by rohitAdapter -->
+                </div>
+            </article>
+
+            <article class="cv-article" aria-label="timeline">
+                <div class="cv-article-in" id="cvTimeline">
+                    <div class="cv-article-header">
+                        <h3 class="cv-title js-cvShowTitle">Timeline</h3>
+                    </div>
+                    <!-- populated by rohitAdapter -->
+                </div>
+            </article>
+
+            <article class="cv-projs js-cvUnder" aria-label="projects">
+                <div class="cv-article-header">
+                    <h3 class="cv-title js-cvShowTitle">Projects</h3>
+                </div>
+
+                <div class="cv-projs-proj js-cvShow">
+                    <span class="cv-projs-proj-sub js-cvProjSub" aria-hidden="true" id="cvProjSub"></span>
+                    <ul class="cv-projs-proj-ul js-cvProj" id="cvProjectsCloud">
+                        <!-- populated by rohitAdapter -->
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <article class="sr-only" aria-labelledby="a11y-msg">
+            <h4 id="a11y-msg">Psst... You, yes you that are listening to me.</h4>
+            <p class="sr-only" id="a11yMsgBody">
+                Rohit Haldar is a multidisciplinary 2D/3D Visual Designer, UI/UX Designer, and Software Engineer from Odisha, India.
+                Reach out at work.rohit.me@gmail.com.
+            </p>
+        </article>
+
+        <div class="psst js-psst" aria-hidden="true">
+            <p class="psst-title">psst...</p>
+            <p class="psst-parag">
+                Maybe now you want to talk about him.
+                <br>I can tell you more about his projects.
+                <br>What do you think?
+            </p>
+            <button type="button" name="true" class="chatPart-title js-botProjects" data-gaec="psst">yah, sure</button>
+            <button type="button" name="false" class="chatPart-title js-botTrigger" data-gaec="psst">who are you?</button>
+            <span class="js-scrolled"><!-- try me on mobile --></span>
+        </div>
+
+        <div class="bot jsLoading" id="bot"><!-- ◉_◉ js --></div>
+
+        <div class="projGallery" id="projGallery" role="dialog" aria-modal="true" aria-labelledby="projGalleryTitle">
+            <div class="projGallery-header">
+                <span id="projGalleryTitle">:: /projects/gallery</span>
+                <button type="button" class="btnBot js-closeGallery">[Close ESC]</button>
+            </div>
+            <div class="projGallery-tabs" id="projGalleryTabs"></div>
+            <div class="projGallery-body" id="projGalleryBody"></div>
+        </div>
+    </main>
+
+    <!-- Hidden inline SVG sprite for crisp 1:1 icon rendering without external fetch issues -->
+    <div id="svgSpriteHost" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;"></div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

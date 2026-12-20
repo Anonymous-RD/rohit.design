@@ -1,0 +1,15 @@
+/*------------------------------------*\
+    # INDEX.SCSS
+    * 1:1 adaptation of sandrina-p/portfolio_v2 (#008080)
+\*------------------------------------*/
+
+@import "components/utilities/scss";
+@import "components/utilities/typography";
+@import "components/utilities/buttons";
+
+// header is on critical.scss
+
+@import "components/chat/chat";
+@import "components/projects/projects";
+@import "components/cli/bot";
+@import "components/cv/cv";

@@ -1,0 +1,25 @@
+$myselfs: 7;
+
+.mee {
+    position: absolute;
+    opacity: 0;
+    transform: translateX(-25%);
+
+    @include media(phablet) {
+        transform: none;
+    }
+}
+
+@for $i from 0 through $myselfs {
+    .myself#{$i} {
+        animation-delay: $i*125ms;
+    }
+}
+
+@keyframes myself {
+    0% { opacity: 0; }
+    87.4% { opacity: 0; }
+    87.5% { opacity: 1; }
+    99.9% { opacity: 1; }
+    100% { opacity: 0; }
+}
